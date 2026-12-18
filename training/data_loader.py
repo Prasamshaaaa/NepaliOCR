@@ -1,8 +1,25 @@
 from torchvision import datasets, transforms
 from torch.utils.data import DataLoader
 
-# Converts images into grayscale tensors
-transform = transforms.Compose([
+# Applies augmentation to training images
+train_transform = transforms.Compose([
+    transforms.Grayscale(num_output_channels=1),
+
+# rotates an image randomly between -10° and +10°
+    transforms.RandomRotation(degrees=10),
+
+# shifts an image slightly horizontally and vertically
+    transforms.RandomAffine(
+        degrees=0,
+        translate=(0.05, 0.05)
+    ),
+# converts the image into a PyTorch tensor with pixel values scaled to 0–1
+    transforms.ToTensor()
+])
+
+
+# Keeps test images unchanged
+test_transform = transforms.Compose([
     transforms.Grayscale(num_output_channels=1),
     transforms.ToTensor()
 ])
@@ -10,13 +27,13 @@ transform = transforms.Compose([
 # Loads handwritten Nepali training images and their labels
 train_dataset = datasets.ImageFolder(
     "datasets/handwritten/raw/data/train",
-    transform=transform
+    transform=train_transform
 )
 
 # Loads handwritten Nepali testing images and their labels
 test_dataset = datasets.ImageFolder(
     "datasets/handwritten/raw/data/test",
-    transform=transform
+    transform=test_transform
 )
 
 # Groups training images into batches of 32 and shuffles them

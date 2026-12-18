@@ -91,7 +91,7 @@ print(f"Test Accuracy: {accuracy:.2f}%")
 # Saves the trained model parameters
 torch.save(
     model.state_dict(),
-    "models/nepali_cnn.pth"
+    "models/nepali_cnn_augmented.pth"
 )
 
 print("Model saved successfully!")
