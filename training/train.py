@@ -89,9 +89,6 @@ accuracy = 100 * correct / total
 print(f"Test Accuracy: {accuracy:.2f}%")
 
 # Saves the trained model parameters
-torch.save(
-    model.state_dict(),
-    "models/nepali_cnn_augmented.pth"
-)
+torch.save(model.state_dict(), "models/nepali_cnn_rotation_only.pth")
 
 print("Model saved successfully!")

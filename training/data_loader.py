@@ -4,19 +4,9 @@ from torch.utils.data import DataLoader
 # Applies augmentation to training images
 train_transform = transforms.Compose([
     transforms.Grayscale(num_output_channels=1),
-
-# rotates an image randomly between -10° and +10°
     transforms.RandomRotation(degrees=10),
-
-# shifts an image slightly horizontally and vertically
-    transforms.RandomAffine(
-        degrees=0,
-        translate=(0.05, 0.05)
-    ),
-# converts the image into a PyTorch tensor with pixel values scaled to 0–1
     transforms.ToTensor()
 ])
-
 
 # Keeps test images unchanged
 test_transform = transforms.Compose([
