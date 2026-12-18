@@ -4,7 +4,10 @@ from torch.utils.data import DataLoader
 # Applies augmentation to training images
 train_transform = transforms.Compose([
     transforms.Grayscale(num_output_channels=1),
-    transforms.RandomRotation(degrees=10),
+    transforms.RandomAffine(
+        degrees=0,
+        translate=(0.05, 0.05)
+    ),
     transforms.ToTensor()
 ])
 
