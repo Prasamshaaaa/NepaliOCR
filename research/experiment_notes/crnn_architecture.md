@@ -96,3 +96,17 @@ Test results:
 
 Note: These are metric implementation tests using sample
 text, not actual model evaluation results.
+
+## First Full Test-Set Evaluation
+
+- Test samples evaluated: 1,000
+- Checkpoint: crnn_epoch_1.pth
+- Training batches used: 2 (smoke test only)
+- Average CER: 0.9939
+- Average WER: 0.9992
+
+Conclusion:
+The evaluation pipeline successfully processed the complete test
+set. Recognition performance is currently very poor because the
+checkpoint was trained on only four images. Full training is
+required before drawing conclusions about model performance.
