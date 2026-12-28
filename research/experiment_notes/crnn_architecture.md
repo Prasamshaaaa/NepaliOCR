@@ -67,3 +67,32 @@ Convolutional Recurrent Neural Network (CRNN).
 
 Note: This was a limited smoke test to verify the complete
 training pipeline. It was not a full training run.
+
+## CTC Greedy Decoder
+
+- CTC greedy decoder implemented: Passed
+- Argmax prediction: Tested
+- Blank token removal: Passed
+- Consecutive repeated token removal: Passed
+- Nepali character decoding: Passed
+- Test input: नेपाल
+- Expected output: नेपाल
+- Actual output: नेपाल
+
+## OCR Evaluation Metrics
+
+Implemented:
+- Levenshtein edit distance
+- Character Error Rate (CER)
+- Word Error Rate (WER)
+
+Test results:
+- Identical text CER: 0.0
+- Identical text WER: 0.0
+- Sample CER: 0.2632
+- Sample WER: 0.25
+- Word substitution test: Passed
+- All metric tests: Passed
+
+Note: These are metric implementation tests using sample
+text, not actual model evaluation results.
