@@ -110,3 +110,43 @@ The evaluation pipeline successfully processed the complete test
 set. Recognition performance is currently very poor because the
 checkpoint was trained on only four images. Full training is
 required before drawing conclusions about model performance.
+
+
+## Full CRNN Training and Evaluation — Experiment 1
+
+### Training Configuration
+- Model: Lightweight NepaliCRNN (CNN + BiLSTM + CTC)
+- Training dataset: Nepali synthetic OCR lines
+- Training samples: 5,000
+- Test samples: 1,000
+- Vocabulary classes: 73 (including blank and unknown tokens)
+- Batch size: 2
+- Optimizer: Adam
+- Learning rate: 0.0001
+- Epochs: 1
+- Training device: CPU
+
+### Training Results
+- Completed batches: 2,500
+- Final training loss: 3.4050
+- Periodic checkpoints saved every 100 batches.
+- Full model checkpoint: `models/ocr/crnn_full_epoch_1.pth`
+
+### Evaluation Results
+
+| Metric | Result |
+|---|---:|
+| Test samples | 1,000 |
+| Character Error Rate (CER) | 0.8718 |
+| Word Error Rate (WER) | 1.0000 |
+
+### Observations
+The model completed its first full training epoch successfully. However, recognition performance remains poor, with a high character error rate and a word error rate of 1.0.
+
+One epoch is insufficient to determine the model's full learning potential.
+
+### Next Steps
+1. Inspect sample predictions against reference transcriptions.
+2. Identify whether predictions are blank, incomplete, or incorrect.
+3. Improve training and evaluate performance across additional epochs.
+4. Compare CER and WER across experiments.

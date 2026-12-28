@@ -1,3 +1,4 @@
+
 import sys
 from pathlib import Path
 
@@ -13,16 +14,32 @@ from evaluation.ocr_metrics import character_error_rate, word_error_rate
 
 def evaluate():
 
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    device = torch.device(
+        "cuda" if torch.cuda.is_available() else "cpu"
+    )
 
-    # Load test data and vocabulary
     _, test_loader, vocab = get_ocr_data_loaders(batch_size=2)
 
-    # Load trained model
-    model = NepaliCRNN(num_classes=len(vocab)).to(device)
+    model = NepaliCRNN(
+        num_classes=len(vocab)
+    ).to(device)
 
-    checkpoint_path = Path("models/ocr/crnn_epoch_1.pth")
-    checkpoint = torch.load(checkpoint_path, map_location=device)
+    checkpoint_path = Path(
+        "models/ocr/crnn_full_epoch_1.pth"
+    )
+
+    if not checkpoint_path.exists():
+        raise FileNotFoundError(
+            f"Checkpoint not found: {checkpoint_path}"
+        )
+
+    checkpoint = torch.load(
+        checkpoint_path,
+        map_location=device
+    )
+
+    if checkpoint["vocab"] != vocab.char_to_id:
+        raise ValueError("Checkpoint vocabulary does not match.")
 
     model.load_state_dict(checkpoint["model_state_dict"])
     model.eval()
@@ -31,21 +48,24 @@ def evaluate():
     total_wer = 0.0
     total_samples = 0
 
-    print("Starting OCR evaluation...")
+    print("Starting OCR evaluation...", flush=True)
     print("Device:", device)
+    print("Checkpoint:", checkpoint_path)
 
     with torch.no_grad():
 
-        for images, labels, label_lengths in test_loader:
+        for batch_index, (images, labels, label_lengths) in enumerate(test_loader):
 
             images = images.to(device)
 
             outputs = model(images)
             log_probs = outputs.log_softmax(2)
 
-            predictions = ctc_greedy_decode(log_probs, vocab)
+            predictions = ctc_greedy_decode(
+                log_probs,
+                vocab
+            )
 
-            # Reconstruct reference texts
             references = []
             offset = 0
 
@@ -55,10 +75,15 @@ def evaluate():
                 offset += length
 
             for reference, prediction in zip(references, predictions):
-
                 total_cer += character_error_rate(reference, prediction)
                 total_wer += word_error_rate(reference, prediction)
                 total_samples += 1
+
+            if (batch_index + 1) % 50 == 0:
+                print(
+                    f"Evaluated {total_samples}/1000 samples",
+                    flush=True
+                )
 
     average_cer = total_cer / total_samples
     average_wer = total_wer / total_samples
